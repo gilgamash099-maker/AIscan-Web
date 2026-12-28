@@ -1,0 +1,276 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isOptString(data, key, maxLen) {
+      return !(key in data) || (data[key] is string && data[key].size() <= maxLen);
+    }
+
+    function isOptNumber(data, key, minVal, maxVal) {
+      return !(key in data) || ((data[key] is number) && data[key] >= minVal && data[key] <= maxVal);
+    }
+
+    function isOptBool(data, key) {
+      return !(key in data) || (data[key] is bool);
+    }
+
+    function isValidUser(data, userId) {
+      return data.keys().hasAll(['uid', 'plan', 'defaultMarketplace', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly([
+          'uid', 'displayName', 'email', 'photoURL', 'plan',
+          'defaultMarketplace', 'defaultShippingCost', 'defaultPackagingCost',
+          'targetMarginPct', 'notificationsEnabled', 'createdAt', 'updatedAt'
+        ])
+        && data.uid == userId
+        && data.plan in ['free', 'pro', 'premium']
+        && data.defaultMarketplace in ['eBay', 'Facebook Marketplace', 'Mercari', 'Poshmark', 'Whatnot', 'Depop']
+        && isOptString(data, 'displayName', 100)
+        && isOptString(data, 'email', 160)
+        && isOptString(data, 'photoURL', 500)
+        && isOptNumber(data, 'defaultShippingCost', 0, 5000)
+        && isOptNumber(data, 'defaultPackagingCost', 0, 1000)
+        && isOptNumber(data, 'targetMarginPct', 0, 95)
+        && isOptBool(data, 'notificationsEnabled')
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidItem(data, userId, itemId) {
+      return data.keys().hasAll(['id', 'ownerId', 'name', 'category', 'status', 'purchasePrice', 'estimatedAvg', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly([
+          'id', 'ownerId', 'name', 'brand', 'category', 'scanMode', 'description',
+          'imageUrl', 'status', 'condition', 'purchasePrice', 'estimatedLow',
+          'estimatedAvg', 'estimatedHigh', 'soldPrice', 'marketplace', 'confidence',
+          'demand', 'serialNumber', 'modelNumber', 'releaseYear', 'edition', 'rarity',
+          'notes', 'isGraded', 'gradeLabel', 'collectionId', 'playerOrCharacter',
+          'sportOrGame', 'teamOrSet', 'cardNumber', 'isRookie', 'isAutograph',
+          'isDemo', 'dateAcquired', 'dateSold', 'researchedAt', 'createdAt', 'updatedAt'
+        ])
+        && data.id == itemId
+        && data.ownerId == userId
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 160
+        && data.category is string && data.category.size() >= 1 && data.category.size() <= 60
+        && data.status in ['waiting', 'listed', 'sold', 'collection', 'archived']
+        && data.purchasePrice is number && data.purchasePrice >= 0 && data.purchasePrice <= 10000000
+        && data.estimatedAvg is number && data.estimatedAvg >= 0 && data.estimatedAvg <= 10000000
+        && isOptString(data, 'brand', 100)
+        && (!( 'scanMode' in data ) || data.scanMode in ['universal', 'sports_card', 'tcg', 'sneakers', 'electronics', 'vintage'])
+        && isOptString(data, 'description', 2000)
+        && isOptString(data, 'imageUrl', 65000)
+        && isOptString(data, 'condition', 60)
+        && isOptNumber(data, 'estimatedLow', 0, 10000000)
+        && isOptNumber(data, 'estimatedHigh', 0, 10000000)
+        && isOptNumber(data, 'soldPrice', 0, 10000000)
+        && isOptString(data, 'marketplace', 40)
+        && (!( 'confidence' in data ) || data.confidence in ['high', 'medium', 'low'])
+        && (!( 'demand' in data ) || data.demand in ['high', 'medium', 'low'])
+        && isOptString(data, 'serialNumber', 120)
+        && isOptString(data, 'modelNumber', 120)
+        && isOptString(data, 'releaseYear', 40)
+        && isOptString(data, 'edition', 100)
+        && isOptString(data, 'rarity', 100)
+        && isOptString(data, 'notes', 1000)
+        && isOptBool(data, 'isGraded')
+        && isOptString(data, 'gradeLabel', 80)
+        && isOptString(data, 'collectionId', 128)
+        && isOptString(data, 'playerOrCharacter', 120)
+        && isOptString(data, 'sportOrGame', 60)
+        && isOptString(data, 'teamOrSet', 120)
+        && isOptString(data, 'cardNumber', 40)
+        && isOptBool(data, 'isRookie')
+        && isOptBool(data, 'isAutograph')
+        && isOptBool(data, 'isDemo')
+        && isOptString(data, 'dateAcquired', 40)
+        && isOptString(data, 'dateSold', 40)
+        && isOptString(data, 'researchedAt', 40)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidCollection(data, userId, collectionId) {
+      return data.keys().hasAll(['id', 'ownerId', 'name', 'focusCategory', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['id', 'ownerId', 'name', 'focusCategory', 'description', 'createdAt', 'updatedAt'])
+        && data.id == collectionId
+        && data.ownerId == userId
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 120
+        && data.focusCategory is string && data.focusCategory.size() >= 1 && data.focusCategory.size() <= 60
+        && isOptString(data, 'description', 600)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidListing(data, userId, listingId) {
+      return data.keys().hasAll(['id', 'ownerId', 'marketplace', 'status', 'title', 'suggestedPrice', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly([
+          'id', 'ownerId', 'itemId', 'marketplace', 'status', 'title', 'description',
+          'conditionNote', 'shippingNote', 'categoryPath', 'suggestedPrice',
+          'minOfferPrice', 'keywords', 'createdAt', 'updatedAt'
+        ])
+        && data.id == listingId
+        && data.ownerId == userId
+        && data.marketplace in ['eBay', 'Facebook Marketplace', 'Mercari', 'Poshmark', 'Whatnot', 'Depop']
+        && data.status in ['draft', 'ready', 'active', 'sold', 'unsold', 'archived']
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 160
+        && data.suggestedPrice is number && data.suggestedPrice >= 0 && data.suggestedPrice <= 10000000
+        && isOptString(data, 'itemId', 128)
+        && isOptString(data, 'description', 5000)
+        && isOptString(data, 'conditionNote', 500)
+        && isOptString(data, 'shippingNote', 400)
+        && isOptString(data, 'categoryPath', 160)
+        && isOptNumber(data, 'minOfferPrice', 0, 10000000)
+        && (!( 'keywords' in data ) || (data.keywords is list && data.keywords.size() <= 20 && (data.keywords.size() == 0 || data.keywords[0] is string)))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidSale(data, userId, saleId) {
+      return data.keys().hasAll(['id', 'ownerId', 'itemName', 'salePrice', 'netProfit', 'soldDate', 'createdAt'])
+        && data.keys().hasOnly([
+          'id', 'ownerId', 'itemId', 'itemName', 'category', 'marketplace',
+          'purchasePrice', 'salePrice', 'fees', 'shippingCost', 'netProfit',
+          'soldDate', 'createdAt'
+        ])
+        && data.id == saleId
+        && data.ownerId == userId
+        && data.itemName is string && data.itemName.size() >= 1 && data.itemName.size() <= 160
+        && data.salePrice is number && data.salePrice >= 0 && data.salePrice <= 10000000
+        && data.netProfit is number && data.netProfit >= -10000000 && data.netProfit <= 10000000
+        && isOptString(data, 'itemId', 128)
+        && isOptString(data, 'category', 60)
+        && isOptString(data, 'marketplace', 40)
+        && isOptNumber(data, 'purchasePrice', 0, 10000000)
+        && isOptNumber(data, 'fees', 0, 10000000)
+        && isOptNumber(data, 'shippingCost', 0, 100000)
+        && isOptString(data, 'soldDate', 40)
+        && data.createdAt is timestamp;
+    }
+
+    match /users/{userId} {
+      allow get: if isOwner(userId) && isValidId(userId);
+      allow create: if isOwner(userId)
+        && isValidId(userId)
+        && isValidUser(incoming(), userId)
+        && incoming().plan == 'free'
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isOwner(userId)
+        && isValidId(userId)
+        && isValidUser(incoming(), userId)
+        && incoming().uid == existing().uid
+        && incoming().plan == existing().plan
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'displayName', 'email', 'photoURL', 'defaultMarketplace',
+          'defaultShippingCost', 'defaultPackagingCost', 'targetMarginPct',
+          'notificationsEnabled', 'updatedAt'
+        ]);
+      allow delete: if isOwner(userId) && isValidId(userId);
+
+      match /items/{itemId} {
+        allow list: if isOwner(userId);
+        allow get: if isOwner(userId) && isValidId(itemId);
+        allow create: if isOwner(userId)
+          && isValidId(itemId)
+          && isValidItem(incoming(), userId, itemId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time;
+        allow update: if isOwner(userId)
+          && isValidId(itemId)
+          && isValidItem(incoming(), userId, itemId)
+          && incoming().id == existing().id
+          && incoming().ownerId == existing().ownerId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly([
+            'name', 'brand', 'category', 'scanMode', 'description', 'imageUrl',
+            'status', 'condition', 'purchasePrice', 'estimatedLow', 'estimatedAvg',
+            'estimatedHigh', 'soldPrice', 'marketplace', 'confidence', 'demand',
+            'serialNumber', 'modelNumber', 'releaseYear', 'edition', 'rarity',
+            'notes', 'isGraded', 'gradeLabel', 'collectionId', 'playerOrCharacter',
+            'sportOrGame', 'teamOrSet', 'cardNumber', 'isRookie', 'isAutograph',
+            'dateAcquired', 'dateSold', 'researchedAt', 'updatedAt'
+          ]);
+        allow delete: if isOwner(userId) && isValidId(itemId);
+      }
+
+      match /collections/{collectionId} {
+        allow list: if isOwner(userId);
+        allow get: if isOwner(userId) && isValidId(collectionId);
+        allow create: if isOwner(userId)
+          && isValidId(collectionId)
+          && isValidCollection(incoming(), userId, collectionId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time;
+        allow update: if isOwner(userId)
+          && isValidId(collectionId)
+          && isValidCollection(incoming(), userId, collectionId)
+          && incoming().id == existing().id
+          && incoming().ownerId == existing().ownerId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly(['name', 'focusCategory', 'description', 'updatedAt']);
+        allow delete: if isOwner(userId) && isValidId(collectionId);
+      }
+
+      match /listings/{listingId} {
+        allow list: if isOwner(userId);
+        allow get: if isOwner(userId) && isValidId(listingId);
+        allow create: if isOwner(userId)
+          && isValidId(listingId)
+          && isValidListing(incoming(), userId, listingId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time;
+        allow update: if isOwner(userId)
+          && isValidId(listingId)
+          && isValidListing(incoming(), userId, listingId)
+          && incoming().id == existing().id
+          && incoming().ownerId == existing().ownerId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly([
+            'itemId', 'marketplace', 'status', 'title', 'description',
+            'conditionNote', 'shippingNote', 'categoryPath', 'suggestedPrice',
+            'minOfferPrice', 'keywords', 'updatedAt'
+          ]);
+        allow delete: if isOwner(userId) && isValidId(listingId);
+      }
+
+      match /sales/{saleId} {
+        allow list: if isOwner(userId);
+        allow get: if isOwner(userId) && isValidId(saleId);
+        allow create: if isOwner(userId)
+          && isValidId(saleId)
+          && isValidSale(incoming(), userId, saleId)
+          && incoming().createdAt == request.time;
+        allow update: if false;
+        allow delete: if isOwner(userId) && isValidId(saleId);
+      }
+    }
+  }
+}

@@ -1,0 +1,152 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Private user account preferences, subscription tier metadata, and default marketplace fee settings.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "displayName": { "type": "string", "maxLength": 100 },
+        "email": { "type": "string", "maxLength": 160 },
+        "photoURL": { "type": "string", "maxLength": 500 },
+        "plan": { "type": "string", "enum": ["free", "pro", "premium"] },
+        "defaultMarketplace": { "type": "string", "enum": ["eBay", "Facebook Marketplace", "Mercari", "Poshmark", "Whatnot", "Depop"] },
+        "defaultShippingCost": { "type": "number" },
+        "defaultPackagingCost": { "type": "number" },
+        "targetMarginPct": { "type": "number" },
+        "notificationsEnabled": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "plan", "defaultMarketplace", "createdAt", "updatedAt"]
+    },
+    "InventoryItem": {
+      "title": "Inventory & Scanned Item",
+      "description": "A scanned or manually entered item with identification, condition estimate, valuation estimate, and resale status.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "brand": { "type": "string", "maxLength": 100 },
+        "category": { "type": "string", "maxLength": 60 },
+        "scanMode": { "type": "string", "enum": ["universal", "sports_card", "tcg", "sneakers", "electronics", "vintage"] },
+        "description": { "type": "string", "maxLength": 2000 },
+        "imageUrl": { "type": "string", "maxLength": 65000 },
+        "status": { "type": "string", "enum": ["waiting", "listed", "sold", "collection", "archived"] },
+        "condition": { "type": "string", "maxLength": 60 },
+        "purchasePrice": { "type": "number" },
+        "estimatedLow": { "type": "number" },
+        "estimatedAvg": { "type": "number" },
+        "estimatedHigh": { "type": "number" },
+        "soldPrice": { "type": "number" },
+        "marketplace": { "type": "string", "maxLength": 40 },
+        "confidence": { "type": "string", "enum": ["high", "medium", "low"] },
+        "demand": { "type": "string", "enum": ["high", "medium", "low"] },
+        "serialNumber": { "type": "string", "maxLength": 120 },
+        "modelNumber": { "type": "string", "maxLength": 120 },
+        "releaseYear": { "type": "string", "maxLength": 40 },
+        "edition": { "type": "string", "maxLength": 100 },
+        "rarity": { "type": "string", "maxLength": 100 },
+        "notes": { "type": "string", "maxLength": 1000 },
+        "isGraded": { "type": "boolean" },
+        "gradeLabel": { "type": "string", "maxLength": 80 },
+        "collectionId": { "type": "string", "maxLength": 128 },
+        "playerOrCharacter": { "type": "string", "maxLength": 120 },
+        "sportOrGame": { "type": "string", "maxLength": 60 },
+        "teamOrSet": { "type": "string", "maxLength": 120 },
+        "cardNumber": { "type": "string", "maxLength": 40 },
+        "isRookie": { "type": "boolean" },
+        "isAutograph": { "type": "boolean" },
+        "isDemo": { "type": "boolean" },
+        "dateAcquired": { "type": "string", "maxLength": 40 },
+        "dateSold": { "type": "string", "maxLength": 40 },
+        "researchedAt": { "type": "string", "maxLength": 40 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "name", "category", "status", "purchasePrice", "estimatedAvg", "createdAt", "updatedAt"]
+    },
+    "Collection": {
+      "title": "Collection",
+      "description": "Personal collection grouping for sports cards, TCG cards, vintage toys, sneakers, or watches.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "focusCategory": { "type": "string", "maxLength": 60 },
+        "description": { "type": "string", "maxLength": 600 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "name", "focusCategory", "createdAt", "updatedAt"]
+    },
+    "ListingDraft": {
+      "title": "Marketplace Listing Draft",
+      "description": "Generated and edited marketplace listing saved for manual publishing or export.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "itemId": { "type": "string", "maxLength": 128 },
+        "marketplace": { "type": "string", "enum": ["eBay", "Facebook Marketplace", "Mercari", "Poshmark", "Whatnot", "Depop"] },
+        "status": { "type": "string", "enum": ["draft", "ready", "active", "sold", "unsold", "archived"] },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "description": { "type": "string", "maxLength": 5000 },
+        "conditionNote": { "type": "string", "maxLength": 500 },
+        "shippingNote": { "type": "string", "maxLength": 400 },
+        "categoryPath": { "type": "string", "maxLength": 160 },
+        "suggestedPrice": { "type": "number" },
+        "minOfferPrice": { "type": "number" },
+        "keywords": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "marketplace", "status", "title", "suggestedPrice", "createdAt", "updatedAt"]
+    },
+    "SaleRecord": {
+      "title": "Sale Record",
+      "description": "Recorded sale transaction for tracking revenue, fees, and realized profit.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "itemId": { "type": "string", "maxLength": 128 },
+        "itemName": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "category": { "type": "string", "maxLength": 60 },
+        "marketplace": { "type": "string", "maxLength": 40 },
+        "purchasePrice": { "type": "number" },
+        "salePrice": { "type": "number" },
+        "fees": { "type": "number" },
+        "shippingCost": { "type": "number" },
+        "netProfit": { "type": "number" },
+        "soldDate": { "type": "string", "maxLength": 40 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "itemName", "salePrice", "netProfit", "soldDate", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user account profile and resale settings."
+    },
+    "/users/{userId}/items/{itemId}": {
+      "schema": { "$ref": "#/entities/InventoryItem" },
+      "description": "User's private scanned items and inventory records."
+    },
+    "/users/{userId}/collections/{collectionId}": {
+      "schema": { "$ref": "#/entities/Collection" },
+      "description": "User's private card and collectible collections."
+    },
+    "/users/{userId}/listings/{listingId}": {
+      "schema": { "$ref": "#/entities/ListingDraft" },
+      "description": "User's private marketplace listing drafts and statuses."
+    },
+    "/users/{userId}/sales/{saleId}": {
+      "schema": { "$ref": "#/entities/SaleRecord" },
+      "description": "User's private completed sale records."
+    }
+  }
+}
