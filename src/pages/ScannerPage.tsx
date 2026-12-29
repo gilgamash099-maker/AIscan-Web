@@ -54,7 +54,6 @@ export const ScannerPage: React.FC = () => {
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [dragActive, setDragActive] = useState(false);
 
-  // Camera state
   const [cameraOpen, setCameraOpen] = useState(false);
   const [facingMode, setFacingMode] = useState<'environment' | 'user'>('environment');
   const [cameraError, setCameraError] = useState<string | null>(null);
@@ -62,7 +61,6 @@ export const ScannerPage: React.FC = () => {
   const streamRef = useRef<MediaStream | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
-  // Editable result state
   const [result, setResult] = useState<ScanAnalysisResult | null>(lastScanResult);
   const [manualCondition, setManualCondition] = useState<string>('');
   const [savedItemId, setSavedItemId] = useState<string | null>(null);
@@ -271,38 +269,37 @@ export const ScannerPage: React.FC = () => {
   };
 
   const confidenceColor = (c: ConfidenceLevel) =>
-    c === 'high' ? 'text-[#22E56B]' : c === 'medium' ? 'text-amber-400' : 'text-red-400';
+    c === 'high' ? 'text-[#16A34A]' : c === 'medium' ? 'text-amber-600' : 'text-red-600';
 
   return (
-    <div className="space-y-6">
-      {/* Header + Scan Mode */}
+    <div className="space-y-5">
       <section className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
         <div>
-          <h1 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#F5F7FA]">
+          <h1 className="font-display text-2xl font-semibold tracking-[-0.03em] text-[#111827]">
             Universal AI Item Scanner
           </h1>
-          <p className="text-[14px] text-[#A1A9B7] mt-1 max-w-2xl">
+          <p className="text-[13.5px] text-[#6B7280] mt-1 max-w-2xl">
             Snap or upload up to 6 photos (front, back, labels, serial numbers, corners). Gemini identifies the item, evaluates condition, and estimates resale value honestly.
           </p>
         </div>
 
         {integrations && !integrations.gemini.configured && (
-          <div className="text-[12.5px] text-amber-300 bg-amber-500/10 border border-amber-500/25 rounded-xl px-4 py-2.5">
+          <div className="text-[12.5px] text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-4 py-2.5">
             GEMINI_API_KEY is not configured. Check Settings &gt; Secrets to enable live scans.
           </div>
         )}
       </section>
 
       {/* Segmented Scan Mode Tabs */}
-      <div className="flex flex-wrap gap-1.5 p-1.5 bg-[#111317] border border-white/[0.08] rounded-2xl">
+      <div className="flex flex-wrap gap-1 p-1 bg-white border border-[#E5E7EB] rounded-lg w-fit max-w-full">
         {SCAN_MODES.map((m) => (
           <button
             key={m.id}
             onClick={() => setScanMode(m.id)}
-            className={`px-3.5 py-2 rounded-xl text-[13px] font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+            className={`px-3 py-1.5 rounded-[5px] text-[12.5px] font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
               scanMode === m.id
-                ? 'bg-[#22E56B] text-[#06150B] font-semibold'
-                : 'text-[#A1A9B7] hover:text-[#F5F7FA] hover:bg-white/[0.05]'
+                ? 'bg-[#111827] text-white'
+                : 'text-[#6B7280] hover:text-[#111827] hover:bg-[#F3F4F6]'
             }`}
           >
             {m.label}
@@ -311,12 +308,12 @@ export const ScannerPage: React.FC = () => {
       </div>
 
       {/* Main Split: Capture / Upload + Results */}
-      <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+      <div className="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
         {/* Left: Capture & Photo Slots */}
         <div className="xl:col-span-5 space-y-4">
-          <div className="bg-[#111317] border border-white/[0.08] rounded-2xl p-5">
+          <div className="bg-white border border-[#E5E7EB] rounded-lg p-5">
             {cameraOpen ? (
-              <div className="relative rounded-xl overflow-hidden bg-black aspect-[4/3] mb-4">
+              <div className="relative rounded-lg overflow-hidden bg-[#111827] aspect-[4/3] mb-4">
                 <video
                   ref={videoRef}
                   autoPlay
@@ -324,8 +321,7 @@ export const ScannerPage: React.FC = () => {
                   muted
                   className="w-full h-full object-cover"
                 />
-                {/* Viewfinder frame */}
-                <div className="pointer-events-none absolute inset-6 border border-white/15 rounded-lg">
+                <div className="pointer-events-none absolute inset-6 border border-white/25 rounded-md">
                   <div className="absolute -top-0.5 -left-0.5 w-6 h-6 border-t-2 border-l-2 scanner-viewfinder-corner rounded-tl" />
                   <div className="absolute -top-0.5 -right-0.5 w-6 h-6 border-t-2 border-r-2 scanner-viewfinder-corner rounded-tr" />
                   <div className="absolute -bottom-0.5 -left-0.5 w-6 h-6 border-b-2 border-l-2 scanner-viewfinder-corner rounded-bl" />
@@ -334,13 +330,13 @@ export const ScannerPage: React.FC = () => {
                 <div className="absolute bottom-3 inset-x-3 flex items-center justify-between gap-2">
                   <button
                     onClick={stopCamera}
-                    className="px-3.5 py-2.5 rounded-xl bg-black/70 text-white text-xs font-medium cursor-pointer"
+                    className="px-3.5 py-2 rounded-md bg-black/70 text-white text-xs font-medium cursor-pointer"
                   >
                     Cancel
                   </button>
                   <button
                     onClick={capturePhoto}
-                    className="px-6 py-2.5 rounded-xl bg-[#22E56B] text-[#06150B] text-sm font-bold cursor-pointer"
+                    className="px-5 py-2 rounded-md bg-[#16A34A] text-white text-sm font-semibold cursor-pointer"
                   >
                     Capture Photo
                   </button>
@@ -352,7 +348,7 @@ export const ScannerPage: React.FC = () => {
                     }}
                     title="Switch camera"
                     aria-label="Switch camera"
-                    className="p-2.5 rounded-xl bg-black/70 text-white cursor-pointer"
+                    className="p-2 rounded-md bg-black/70 text-white cursor-pointer"
                   >
                     <FlipHorizontal2 className="w-4 h-4" />
                   </button>
@@ -370,37 +366,37 @@ export const ScannerPage: React.FC = () => {
                   setDragActive(false);
                   handleFiles(e.dataTransfer.files);
                 }}
-                className={`relative rounded-xl border border-dashed p-6 text-center transition-colors mb-4 ${
+                className={`relative rounded-lg border border-dashed p-6 text-center transition-colors mb-4 ${
                   dragActive
-                    ? 'border-[#22E56B] bg-[#22E56B]/[0.06]'
-                    : 'border-white/15 bg-[#0C0E12]'
+                    ? 'border-[#16A34A] bg-[#DCFCE7]/30'
+                    : 'border-[#D1D5DB] bg-[#F8F9FA]'
                 }`}
               >
                 {analyzing && (
-                  <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-xl">
-                    <div className="w-full h-1 bg-[#22E56B] shadow-[0_0_20px_#22E56B] animate-scan-sweep" />
+                  <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-lg">
+                    <div className="w-full h-0.5 bg-[#16A34A] shadow-[0_0_12px_#16A34A] animate-scan-sweep" />
                   </div>
                 )}
-                <div className="w-12 h-12 rounded-2xl bg-[#22E56B]/12 text-[#22E56B] flex items-center justify-center mx-auto mb-3">
+                <div className="w-11 h-11 rounded-lg bg-white border border-[#E5E7EB] text-[#111827] flex items-center justify-center mx-auto mb-3">
                   <Upload className="w-5 h-5" />
                 </div>
-                <div className="text-[14.5px] font-semibold text-[#F5F7FA] mb-1">
+                <div className="text-[14px] font-semibold text-[#111827] mb-1">
                   Open camera or drop item photos
                 </div>
-                <p className="text-[12.5px] text-[#8F98A8] mb-4">
+                <p className="text-[12px] text-[#6B7280] mb-4">
                   JPEG, PNG, or WebP · up to 6 angles (front, back, labels, corners)
                 </p>
-                <div className="flex flex-col sm:flex-row gap-2.5 justify-center">
+                <div className="flex flex-col sm:flex-row gap-2 justify-center">
                   <button
                     onClick={() => startCamera()}
-                    className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#22E56B] text-[#06150B] text-[13px] font-semibold hover:bg-[#1AD15F] transition-colors cursor-pointer whitespace-nowrap min-h-[44px]"
+                    className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-[6px] bg-[#111827] text-white text-[12.5px] font-medium hover:bg-[#1F2937] transition-colors cursor-pointer whitespace-nowrap min-h-[40px]"
                   >
                     <Camera className="w-4 h-4" />
                     Open Camera
                   </button>
                   <button
                     onClick={() => fileInputRef.current?.click()}
-                    className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.1] border border-white/[0.1] text-[#F5F7FA] text-[13px] font-medium transition-colors cursor-pointer whitespace-nowrap min-h-[44px]"
+                    className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-[6px] bg-white hover:bg-[#F3F4F6] border border-[#E5E7EB] text-[#111827] text-[12.5px] font-medium transition-colors cursor-pointer whitespace-nowrap min-h-[40px]"
                   >
                     <ImagePlus className="w-4 h-4" />
                     Upload Photos
@@ -418,17 +414,16 @@ export const ScannerPage: React.FC = () => {
             )}
 
             {cameraError && (
-              <div className="flex items-start gap-2.5 p-3 rounded-xl bg-amber-500/10 border border-amber-500/20 text-[12.5px] text-amber-200 mb-4">
+              <div className="flex items-start gap-2.5 p-3 rounded-lg bg-amber-50 border border-amber-200 text-[12.5px] text-amber-800 mb-4">
                 <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
                 <span>{cameraError}</span>
               </div>
             )}
 
-            {/* Uploaded Thumbnails */}
             {images.length > 0 && (
               <div className="mb-4">
-                <div className="flex items-center justify-between text-[12px] text-[#8F98A8] mb-2">
-                  <span>{images.length} / 6 photos attached</span>
+                <div className="flex items-center justify-between text-[12px] text-[#6B7280] mb-2">
+                  <span className="font-mono">{images.length} / 6 photos attached</span>
                   <button
                     onClick={() => {
                       setImages([]);
@@ -436,22 +431,22 @@ export const ScannerPage: React.FC = () => {
                       setLastScan(null, null);
                       setSavedItemId(null);
                     }}
-                    className="text-red-400 hover:text-red-300 cursor-pointer"
+                    className="text-red-600 hover:text-red-700 cursor-pointer font-medium"
                   >
                     Clear all
                   </button>
                 </div>
-                <div className="grid grid-cols-3 gap-2.5">
+                <div className="grid grid-cols-3 gap-2">
                   {images.map((src, idx) => (
-                    <div key={idx} className="relative aspect-square rounded-xl overflow-hidden border border-white/10 bg-[#0A0B0D] group">
+                    <div key={idx} className="relative aspect-square rounded-md overflow-hidden border border-[#E5E7EB] bg-[#F3F4F6]">
                       <img src={src} alt={`Scan angle ${idx + 1}`} className="w-full h-full object-cover" />
-                      <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/85 to-transparent px-2 py-1 text-[10.5px] text-white/90 truncate">
+                      <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/75 to-transparent px-2 py-1 text-[10px] text-white truncate">
                         {SLOT_LABELS[idx] || `Photo ${idx + 1}`}
                       </div>
                       <button
                         onClick={() => setImages((prev) => prev.filter((_, i) => i !== idx))}
                         aria-label={`Remove photo ${idx + 1}`}
-                        className="absolute top-1.5 right-1.5 w-6 h-6 rounded-lg bg-black/75 text-white flex items-center justify-center cursor-pointer"
+                        className="absolute top-1.5 right-1.5 w-6 h-6 rounded-md bg-white/90 text-[#111827] border border-[#E5E7EB] flex items-center justify-center cursor-pointer"
                       >
                         <X className="w-3.5 h-3.5" />
                       </button>
@@ -461,10 +456,9 @@ export const ScannerPage: React.FC = () => {
               </div>
             )}
 
-            {/* Optional Context */}
-            <div className="space-y-3 pt-2 border-t border-white/[0.07]">
+            <div className="space-y-3 pt-3 border-t border-[#F0F2F5]">
               <div>
-                <label className="block text-[12px] font-medium text-[#A1A9B7] mb-1.5">
+                <label className="block text-[12px] font-medium text-[#374151] mb-1">
                   Ask / Purchase Price (optional USD)
                 </label>
                 <input
@@ -474,11 +468,11 @@ export const ScannerPage: React.FC = () => {
                   value={purchasePrice}
                   onChange={(e) => setPurchasePrice(e.target.value)}
                   placeholder="e.g., 15.00"
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#0C0E12] border border-white/[0.1] text-[#F5F7FA] text-sm font-mono tabular-nums focus:outline-none focus:border-[#22E56B]"
+                  className="w-full px-3 py-2 rounded-[6px] bg-white border border-[#E5E7EB] text-[#111827] text-sm font-mono tabular-nums focus:outline-none focus:border-[#111827]"
                 />
               </div>
               <div>
-                <label className="block text-[12px] font-medium text-[#A1A9B7] mb-1.5">
+                <label className="block text-[12px] font-medium text-[#374151] mb-1">
                   Extra notes (visible flaws, size, box included, etc.)
                 </label>
                 <textarea
@@ -486,13 +480,13 @@ export const ScannerPage: React.FC = () => {
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
                   placeholder="Optional details to sharpen the AI appraisal..."
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#0C0E12] border border-white/[0.1] text-[#F5F7FA] text-sm focus:outline-none focus:border-[#22E56B] resize-none"
+                  className="w-full px-3 py-2 rounded-[6px] bg-white border border-[#E5E7EB] text-[#111827] text-sm focus:outline-none focus:border-[#111827] resize-none"
                 />
               </div>
             </div>
 
             {errorMsg && (
-              <div className="mt-4 flex items-start gap-2.5 p-3.5 rounded-xl bg-red-500/10 border border-red-500/25 text-[13px] text-red-300">
+              <div className="mt-4 flex items-start gap-2.5 p-3 rounded-lg bg-red-50 border border-red-200 text-[12.5px] text-red-700">
                 <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
                 <span>{errorMsg}</span>
               </div>
@@ -501,7 +495,7 @@ export const ScannerPage: React.FC = () => {
             <button
               onClick={runScan}
               disabled={analyzing || images.length === 0}
-              className="mt-4 w-full inline-flex items-center justify-center gap-2 py-3.5 px-5 rounded-xl bg-[#22E56B] text-[#06150B] font-display font-bold text-[14.5px] hover:bg-[#1AD15F] disabled:opacity-45 disabled:cursor-not-allowed transition-all cursor-pointer"
+              className="mt-4 w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-[6px] bg-[#111827] text-white font-medium text-[13.5px] hover:bg-[#1F2937] disabled:opacity-45 disabled:cursor-not-allowed transition-colors cursor-pointer"
             >
               {analyzing ? (
                 <>
@@ -510,7 +504,7 @@ export const ScannerPage: React.FC = () => {
                 </>
               ) : (
                 <>
-                  <Sparkles className="w-4 h-4" />
+                  <Sparkles className="w-4 h-4 text-[#22C55E]" />
                   Analyze Item ({images.length} photo{images.length === 1 ? '' : 's'})
                 </>
               )}
@@ -519,42 +513,42 @@ export const ScannerPage: React.FC = () => {
         </div>
 
         {/* Right: Structured Results */}
-        <div className="xl:col-span-7 space-y-5">
+        <div className="xl:col-span-7 space-y-4">
           {!result && !analyzing && (
-            <div className="bg-[#111317] border border-white/[0.08] rounded-2xl p-8 sm:p-10 text-center">
-              <div className="w-14 h-14 rounded-2xl bg-[#171B22] border border-white/[0.08] flex items-center justify-center mx-auto mb-4">
-                <Camera className="w-6 h-6 text-[#22E56B]" />
+            <div className="bg-white border border-[#E5E7EB] rounded-lg p-8 sm:p-10 text-center">
+              <div className="w-12 h-12 rounded-lg bg-[#F3F4F6] border border-[#E5E7EB] flex items-center justify-center mx-auto mb-4">
+                <Camera className="w-5 h-5 text-[#111827]" />
               </div>
-              <h2 className="font-display text-xl font-semibold text-[#F5F7FA] mb-2">
+              <h2 className="font-display text-lg font-semibold text-[#111827] mb-1.5">
                 Ready to appraise any item
               </h2>
-              <p className="text-[14px] text-[#8F98A8] max-w-md mx-auto mb-6">
+              <p className="text-[13px] text-[#6B7280] max-w-md mx-auto mb-6">
                 Capture or upload a clear photo on the left. Scan2Sell AI returns structured identification, condition analysis, resale value ranges, and instant Buy or Pass routing.
               </p>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-left max-w-xl mx-auto text-[12.5px]">
-                <div className="p-3.5 rounded-xl bg-[#161920]">
-                  <div className="text-[#F5F7FA] font-medium mb-1">1. Shoot clearly</div>
-                  <div className="text-[#8F98A8]">Include back sides, brand tags, serial labels, and corners.</div>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-left max-w-xl mx-auto text-[12px]">
+                <div className="p-3.5 rounded-lg bg-[#F8F9FA] border border-[#E5E7EB]">
+                  <div className="text-[#111827] font-semibold mb-1">1. Shoot clearly</div>
+                  <div className="text-[#6B7280]">Include back sides, brand tags, serial labels, and corners.</div>
                 </div>
-                <div className="p-3.5 rounded-xl bg-[#161920]">
-                  <div className="text-[#F5F7FA] font-medium mb-1">2. Review & edit</div>
-                  <div className="text-[#8F98A8]">Manually correct any uncertain or unreadable details.</div>
+                <div className="p-3.5 rounded-lg bg-[#F8F9FA] border border-[#E5E7EB]">
+                  <div className="text-[#111827] font-semibold mb-1">2. Review & edit</div>
+                  <div className="text-[#6B7280]">Manually correct any uncertain or unreadable details.</div>
                 </div>
-                <div className="p-3.5 rounded-xl bg-[#161920]">
-                  <div className="text-[#F5F7FA] font-medium mb-1">3. Act fast</div>
-                  <div className="text-[#8F98A8]">Run Buy or Pass, save to inventory, or generate a listing.</div>
+                <div className="p-3.5 rounded-lg bg-[#F8F9FA] border border-[#E5E7EB]">
+                  <div className="text-[#111827] font-semibold mb-1">3. Act fast</div>
+                  <div className="text-[#6B7280]">Run Buy or Pass, save to inventory, or generate a listing.</div>
                 </div>
               </div>
             </div>
           )}
 
           {analyzing && (
-            <div className="bg-[#111317] border border-white/[0.08] rounded-2xl p-10 text-center">
-              <Loader2 className="w-8 h-8 text-[#22E56B] animate-spin mx-auto mb-4" />
-              <div className="font-display text-lg font-semibold text-[#F5F7FA] mb-1.5">
+            <div className="bg-white border border-[#E5E7EB] rounded-lg p-10 text-center">
+              <Loader2 className="w-7 h-7 text-[#16A34A] animate-spin mx-auto mb-3" />
+              <div className="font-display text-base font-semibold text-[#111827] mb-1">
                 Inspecting item photos...
               </div>
-              <p className="text-[13.5px] text-[#8F98A8]">
+              <p className="text-[13px] text-[#6B7280]">
                 Extracting identifying marks, checking visible condition defects, and building an honest valuation estimate.
               </p>
             </div>
@@ -562,20 +556,19 @@ export const ScannerPage: React.FC = () => {
 
           {result && !analyzing && (
             <>
-              {/* Quick Action Bar */}
-              <div className="flex flex-wrap items-center gap-2.5">
+              <div className="flex flex-wrap items-center gap-2">
                 <button
                   onClick={handleSaveToInventory}
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#22E56B] text-[#06150B] font-semibold text-[13px] hover:bg-[#1AD15F] cursor-pointer whitespace-nowrap"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[6px] bg-[#111827] text-white font-medium text-[12.5px] hover:bg-[#1F2937] cursor-pointer whitespace-nowrap"
                 >
-                  {savedItemId ? <CheckCircle2 className="w-4 h-4" /> : <BookmarkPlus className="w-4 h-4" />}
+                  {savedItemId ? <CheckCircle2 className="w-3.5 h-3.5 text-[#22C55E]" /> : <BookmarkPlus className="w-3.5 h-3.5" />}
                   {savedItemId ? 'Saved to Inventory' : 'Save to Inventory'}
                 </button>
                 <button
                   onClick={handleBuyOrPass}
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#161A20] hover:bg-[#1E232B] border border-white/10 text-[#F5F7FA] font-medium text-[13px] cursor-pointer whitespace-nowrap"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[6px] bg-white hover:bg-[#F3F4F6] border border-[#E5E7EB] text-[#111827] font-medium text-[12.5px] cursor-pointer whitespace-nowrap"
                 >
-                  <Scale className="w-4 h-4 text-[#22E56B]" />
+                  <Scale className="w-3.5 h-3.5 text-[#16A34A]" />
                   Buy or Pass Check
                 </button>
                 <button
@@ -583,9 +576,9 @@ export const ScannerPage: React.FC = () => {
                     const id = savedItemId || (await handleSaveToInventory());
                     if (id) openListingForItem(id);
                   }}
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#161A20] hover:bg-[#1E232B] border border-white/10 text-[#F5F7FA] font-medium text-[13px] cursor-pointer whitespace-nowrap"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[6px] bg-white hover:bg-[#F3F4F6] border border-[#E5E7EB] text-[#111827] font-medium text-[12.5px] cursor-pointer whitespace-nowrap"
                 >
-                  <FileText className="w-4 h-4 text-[#22E56B]" />
+                  <FileText className="w-3.5 h-3.5 text-[#16A34A]" />
                   Generate Listing
                 </button>
                 <button
@@ -593,59 +586,59 @@ export const ScannerPage: React.FC = () => {
                     const id = savedItemId || (await handleSaveToInventory());
                     if (id) openAssistantForItem(id);
                   }}
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#161A20] hover:bg-[#1E232B] border border-white/10 text-[#F5F7FA] font-medium text-[13px] cursor-pointer whitespace-nowrap"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[6px] bg-white hover:bg-[#F3F4F6] border border-[#E5E7EB] text-[#111827] font-medium text-[12.5px] cursor-pointer whitespace-nowrap"
                 >
-                  <Bot className="w-4 h-4 text-[#22E56B]" />
+                  <Bot className="w-3.5 h-3.5 text-[#16A34A]" />
                   Ask AI Assistant
                 </button>
               </div>
 
               {/* Valuation Estimate Banner */}
-              <div className="bg-[#111317] border border-white/[0.08] rounded-2xl p-5 sm:p-6">
-                <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <div className="bg-white border border-[#E5E7EB] rounded-lg p-5">
+                <div className="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-[#F0F2F5]">
                   <div>
-                    <h2 className="font-display text-[17px] font-semibold text-[#F5F7FA]">
+                    <h2 className="font-display text-[15px] font-semibold text-[#111827]">
                       Estimated Resale Value
                     </h2>
-                    <div className="text-[12px] text-[#8F98A8] mt-0.5">
+                    <div className="text-[11.5px] text-[#6B7280] mt-0.5">
                       {result.valuation.sourceLabel} · {new Date(result.valuation.researchedAt).toLocaleDateString()}
                     </div>
                   </div>
-                  <div className="text-right text-[12.5px]">
+                  <div className="text-right text-[12px]">
                     <span className={`font-semibold capitalize ${confidenceColor(result.valuation.confidence)}`}>
                       {result.valuation.confidence} confidence
                     </span>
-                    <span className="text-[#6E7685] mx-1.5">·</span>
-                    <span className="text-[#A1A9B7] capitalize">{result.valuation.demand} demand</span>
+                    <span className="text-[#9CA3AF] mx-1.5">·</span>
+                    <span className="text-[#6B7280] capitalize">{result.valuation.demand} demand</span>
                   </div>
                 </div>
 
                 <div className="grid grid-cols-3 gap-3 mb-4">
-                  <div className="p-3.5 rounded-xl bg-[#161920]">
-                    <div className="text-[11.5px] text-[#8F98A8] mb-1">Low Est.</div>
-                    <div className="font-mono text-lg sm:text-xl font-semibold text-[#F5F7FA] tabular-nums">
+                  <div className="p-3 rounded-lg bg-[#F8F9FA] border border-[#E5E7EB]">
+                    <div className="font-mono text-[10px] uppercase text-[#6B7280] mb-1">Low Est.</div>
+                    <div className="font-mono text-lg sm:text-xl font-semibold text-[#111827] tabular-nums">
                       {formatCurrency(result.valuation.lowValue)}
                     </div>
                   </div>
-                  <div className="p-3.5 rounded-xl bg-[#22E56B]/10 border border-[#22E56B]/30">
-                    <div className="text-[11.5px] text-[#22E56B] mb-1">Average Est.</div>
-                    <div className="font-mono text-lg sm:text-xl font-bold text-[#22E56B] tabular-nums">
+                  <div className="p-3 rounded-lg bg-[#DCFCE7]/50 border border-[#16A34A]/30">
+                    <div className="font-mono text-[10px] uppercase text-[#15803D] mb-1">Average Est.</div>
+                    <div className="font-mono text-lg sm:text-xl font-bold text-[#16A34A] tabular-nums">
                       {formatCurrency(result.valuation.averageValue)}
                     </div>
                   </div>
-                  <div className="p-3.5 rounded-xl bg-[#161920]">
-                    <div className="text-[11.5px] text-[#8F98A8] mb-1">High Est.</div>
-                    <div className="font-mono text-lg sm:text-xl font-semibold text-[#F5F7FA] tabular-nums">
+                  <div className="p-3 rounded-lg bg-[#F8F9FA] border border-[#E5E7EB]">
+                    <div className="font-mono text-[10px] uppercase text-[#6B7280] mb-1">High Est.</div>
+                    <div className="font-mono text-lg sm:text-xl font-semibold text-[#111827] tabular-nums">
                       {formatCurrency(result.valuation.highValue)}
                     </div>
                   </div>
                 </div>
 
-                <p className="text-[13px] text-[#A1A9B7] leading-relaxed mb-3">
+                <p className="text-[13px] text-[#374151] leading-relaxed mb-3">
                   {result.valuation.marketNotes}
                 </p>
 
-                <div className="flex flex-wrap gap-x-5 gap-y-1 text-[12px] text-[#8F98A8] font-mono tabular-nums pt-3 border-t border-white/[0.06]">
+                <div className="flex flex-wrap gap-x-5 gap-y-1 text-[11.5px] text-[#6B7280] font-mono tabular-nums pt-3 border-t border-[#F0F2F5]">
                   <span>Est. Fees: ~{result.valuation.estimatedFeesPct}%</span>
                   <span>Est. Shipping: {formatCurrency(result.valuation.estimatedShippingCost)}</span>
                   <span>Verified Live Comps: Unavailable</span>
@@ -653,21 +646,21 @@ export const ScannerPage: React.FC = () => {
               </div>
 
               {/* Editable Identification Details */}
-              <div className="bg-[#111317] border border-white/[0.08] rounded-2xl p-5 sm:p-6">
-                <div className="flex items-center justify-between mb-4">
-                  <h2 className="font-display text-[17px] font-semibold text-[#F5F7FA]">
+              <div className="bg-white border border-[#E5E7EB] rounded-lg p-5">
+                <div className="flex items-center justify-between mb-4 pb-2.5 border-b border-[#F0F2F5]">
+                  <h2 className="font-display text-[15px] font-semibold text-[#111827]">
                     Identification Details
                   </h2>
-                  <span className="text-[12px] text-[#8F98A8]">Editable — verify uncertain fields</span>
+                  <span className="text-[11.5px] text-[#6B7280]">Editable — verify uncertain fields</span>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mb-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
                   <div className="sm:col-span-2">
-                    <label className="block text-[11.5px] text-[#8F98A8] mb-1">Item Name</label>
+                    <label className="block text-[11px] font-medium text-[#6B7280] mb-1">Item Name</label>
                     <input
                       value={result.identification.name}
                       onChange={(e) => updateIdField('name', e.target.value)}
-                      className="w-full px-3.5 py-2.5 rounded-xl bg-[#0C0E12] border border-white/[0.09] text-sm text-[#F5F7FA] focus:outline-none focus:border-[#22E56B]"
+                      className="w-full px-3 py-2 rounded-[6px] bg-white border border-[#E5E7EB] text-sm text-[#111827] focus:outline-none focus:border-[#111827]"
                     />
                   </div>
                   {(
@@ -685,20 +678,20 @@ export const ScannerPage: React.FC = () => {
                     ] as Array<[keyof ScanAnalysisResult['identification'], string]>
                   ).map(([field, label]) => (
                     <div key={field}>
-                      <label className="block text-[11.5px] text-[#8F98A8] mb-1">{label}</label>
+                      <label className="block text-[11px] font-medium text-[#6B7280] mb-1">{label}</label>
                       <input
                         value={String(result.identification[field] ?? '')}
                         onChange={(e) => updateIdField(field, e.target.value)}
-                        className="w-full px-3.5 py-2 rounded-xl bg-[#0C0E12] border border-white/[0.09] text-[13px] text-[#F5F7FA] focus:outline-none focus:border-[#22E56B]"
+                        className="w-full px-3 py-1.5 rounded-[6px] bg-white border border-[#E5E7EB] text-[13px] text-[#111827] focus:outline-none focus:border-[#111827]"
                       />
                     </div>
                   ))}
                 </div>
 
                 {result.identification.identifyingFeatures?.length > 0 && (
-                  <div className="pt-3 border-t border-white/[0.06]">
-                    <div className="text-[12px] text-[#8F98A8] mb-2">Observed identifying features</div>
-                    <ul className="list-disc list-inside space-y-1 text-[13px] text-[#D1D6DF]">
+                  <div className="pt-3 border-t border-[#F0F2F5]">
+                    <div className="text-[12px] font-medium text-[#374151] mb-1.5">Observed identifying features</div>
+                    <ul className="list-disc list-inside space-y-1 text-[12.5px] text-[#6B7280]">
                       {result.identification.identifyingFeatures.map((feat, idx) => (
                         <li key={idx}>{feat}</li>
                       ))}
@@ -707,13 +700,12 @@ export const ScannerPage: React.FC = () => {
                 )}
               </div>
 
-              {/* Specialized Sports Card / TCG Panel */}
               {result.sportsCardDetails && (result.sportsCardDetails.player || result.sportsCardDetails.sport) && (
-                <div className="bg-[#111317] border border-white/[0.08] rounded-2xl p-5 sm:p-6">
-                  <h2 className="font-display text-[16px] font-semibold text-[#F5F7FA] mb-3.5">
+                <div className="bg-white border border-[#E5E7EB] rounded-lg p-5">
+                  <h2 className="font-display text-[15px] font-semibold text-[#111827] mb-3.5">
                     Sports Card Breakdown
                   </h2>
-                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 text-[13px]">
+                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-[12.5px]">
                     {[
                       ['Player', result.sportsCardDetails.player],
                       ['Team', result.sportsCardDetails.team],
@@ -728,9 +720,9 @@ export const ScannerPage: React.FC = () => {
                       ['Autograph', result.sportsCardDetails.autograph ? 'Visible' : 'No'],
                       ['Patch / Mem.', result.sportsCardDetails.memorabiliaPatch ? 'Visible' : 'No'],
                     ].map(([k, v]) => (
-                      <div key={k} className="p-3 rounded-xl bg-[#161920]">
-                        <div className="text-[11px] text-[#8F98A8]">{k}</div>
-                        <div className="text-[#F5F7FA] font-medium truncate mt-0.5">{v || 'Unknown'}</div>
+                      <div key={k} className="p-2.5 rounded-md bg-[#F8F9FA] border border-[#E5E7EB]">
+                        <div className="font-mono text-[10px] uppercase text-[#6B7280]">{k}</div>
+                        <div className="text-[#111827] font-medium truncate mt-0.5">{v || 'Unknown'}</div>
                       </div>
                     ))}
                   </div>
@@ -738,11 +730,11 @@ export const ScannerPage: React.FC = () => {
               )}
 
               {result.tcgDetails && (result.tcgDetails.characterOrPokemon || result.tcgDetails.game) && (
-                <div className="bg-[#111317] border border-white/[0.08] rounded-2xl p-5 sm:p-6">
-                  <h2 className="font-display text-[16px] font-semibold text-[#F5F7FA] mb-3.5">
+                <div className="bg-white border border-[#E5E7EB] rounded-lg p-5">
+                  <h2 className="font-display text-[15px] font-semibold text-[#111827] mb-3.5">
                     Trading Card Game Details
                   </h2>
-                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 text-[13px]">
+                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-[12.5px]">
                     {[
                       ['Character / Pokémon', result.tcgDetails.characterOrPokemon],
                       ['Game', result.tcgDetails.game],
@@ -753,9 +745,9 @@ export const ScannerPage: React.FC = () => {
                       ['Edition', result.tcgDetails.edition],
                       ['Special Variation', result.tcgDetails.specialVariations],
                     ].map(([k, v]) => (
-                      <div key={k} className="p-3 rounded-xl bg-[#161920]">
-                        <div className="text-[11px] text-[#8F98A8]">{k}</div>
-                        <div className="text-[#F5F7FA] font-medium truncate mt-0.5">{v || 'Unknown'}</div>
+                      <div key={k} className="p-2.5 rounded-md bg-[#F8F9FA] border border-[#E5E7EB]">
+                        <div className="font-mono text-[10px] uppercase text-[#6B7280]">{k}</div>
+                        <div className="text-[#111827] font-medium truncate mt-0.5">{v || 'Unknown'}</div>
                       </div>
                     ))}
                   </div>
@@ -763,16 +755,16 @@ export const ScannerPage: React.FC = () => {
               )}
 
               {/* Condition Analysis */}
-              <div className="bg-[#111317] border border-white/[0.08] rounded-2xl p-5 sm:p-6">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
-                  <h2 className="font-display text-[17px] font-semibold text-[#F5F7FA]">
+              <div className="bg-white border border-[#E5E7EB] rounded-lg p-5">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3.5 pb-2.5 border-b border-[#F0F2F5]">
+                  <h2 className="font-display text-[15px] font-semibold text-[#111827]">
                     AI Condition Analyzer
                   </h2>
                   <select
                     value={manualCondition}
                     onChange={(e) => setManualCondition(e.target.value)}
                     aria-label="Manual condition override"
-                    className="px-3 py-2 rounded-xl bg-[#0C0E12] border border-white/[0.1] text-[13px] text-[#F5F7FA] focus:outline-none focus:border-[#22E56B]"
+                    className="px-3 py-1.5 rounded-[6px] bg-white border border-[#E5E7EB] text-[12.5px] text-[#111827]"
                   >
                     <option value={result.conditionAnalysis.overallRating}>
                       {result.conditionAnalysis.overallRating} (AI)
@@ -787,12 +779,12 @@ export const ScannerPage: React.FC = () => {
                   </select>
                 </div>
 
-                <p className="text-[13.5px] text-[#C8CED8] leading-relaxed mb-4">
+                <p className="text-[13px] text-[#374151] leading-relaxed mb-4">
                   {result.conditionAnalysis.summary}
                 </p>
 
                 {result.conditionAnalysis.cardMetrics && (
-                  <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5 mb-4">
+                  <div className="grid grid-cols-2 sm:grid-cols-5 gap-2 mb-4">
                     {[
                       ['Centering', result.conditionAnalysis.cardMetrics.centering],
                       ['Corners', result.conditionAnalysis.cardMetrics.corners],
@@ -800,41 +792,40 @@ export const ScannerPage: React.FC = () => {
                       ['Surface', result.conditionAnalysis.cardMetrics.surface],
                       ['Grade Range', result.conditionAnalysis.cardMetrics.unofficialGradeRange],
                     ].map(([k, v]) => (
-                      <div key={k} className="p-3 rounded-xl bg-[#161920]">
-                        <div className="text-[11px] text-[#8F98A8]">{k}</div>
-                        <div className="text-[12.5px] font-medium text-[#F5F7FA] mt-0.5">{v || 'Check photo'}</div>
+                      <div key={k} className="p-2.5 rounded-md bg-[#F8F9FA] border border-[#E5E7EB]">
+                        <div className="font-mono text-[10px] uppercase text-[#6B7280]">{k}</div>
+                        <div className="text-[12px] font-medium text-[#111827] mt-0.5">{v || 'Check photo'}</div>
                       </div>
                     ))}
                   </div>
                 )}
 
                 {result.conditionAnalysis.defectsFound?.length > 0 && (
-                  <div className="text-[13px] text-[#A1A9B7] mb-3">
-                    <span className="text-[#F5F7FA] font-medium">Visible wear / defects: </span>
+                  <div className="text-[12.5px] text-[#6B7280] mb-3">
+                    <span className="text-[#111827] font-medium">Visible wear / defects: </span>
                     {result.conditionAnalysis.defectsFound.join(', ')}
                   </div>
                 )}
 
-                <div className="flex flex-wrap gap-x-6 gap-y-1 text-[12px] text-[#8F98A8] pt-3 border-t border-white/[0.06]">
+                <div className="flex flex-wrap gap-x-6 gap-y-1 text-[11.5px] text-[#6B7280] pt-3 border-t border-[#F0F2F5]">
                   <span>Completeness: {result.conditionAnalysis.completeness}</span>
                   <span>Packaging: {result.conditionAnalysis.packagingCondition}</span>
                 </div>
               </div>
 
-              {/* Honest Disclaimers & Pricing Tips */}
               {(result.pricingTips?.length > 0 || result.disclaimers?.length > 0) && (
-                <div className="bg-[#111317] border border-white/[0.08] rounded-2xl p-5 grid grid-cols-1 sm:grid-cols-2 gap-4 text-[12.5px]">
+                <div className="bg-white border border-[#E5E7EB] rounded-lg p-5 grid grid-cols-1 sm:grid-cols-2 gap-4 text-[12.5px]">
                   <div>
-                    <div className="text-[#F5F7FA] font-semibold mb-2">Selling & Pricing Tips</div>
-                    <ul className="space-y-1.5 text-[#A1A9B7] list-disc list-inside">
+                    <div className="text-[#111827] font-semibold mb-2">Selling & Pricing Tips</div>
+                    <ul className="space-y-1 text-[#6B7280] list-disc list-inside">
                       {result.pricingTips?.map((tip, i) => (
                         <li key={i}>{tip}</li>
                       ))}
                     </ul>
                   </div>
                   <div>
-                    <div className="text-[#F5F7FA] font-semibold mb-2">Valuation Disclaimers</div>
-                    <ul className="space-y-1.5 text-[#8F98A8] list-disc list-inside">
+                    <div className="text-[#111827] font-semibold mb-2">Valuation Disclaimers</div>
+                    <ul className="space-y-1 text-[#6B7280] list-disc list-inside">
                       {result.disclaimers?.map((d, i) => (
                         <li key={i}>{d}</li>
                       ))}
@@ -852,7 +843,7 @@ export const ScannerPage: React.FC = () => {
                   setNotes('');
                   setPurchasePrice('');
                 }}
-                className="inline-flex items-center gap-2 text-[13px] text-[#8F98A8] hover:text-[#F5F7FA] cursor-pointer"
+                className="inline-flex items-center gap-1.5 text-[12.5px] text-[#6B7280] hover:text-[#111827] cursor-pointer"
               >
                 <Trash2 className="w-3.5 h-3.5" />
                 Start a fresh scan

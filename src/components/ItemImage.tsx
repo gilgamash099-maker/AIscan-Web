@@ -25,10 +25,10 @@ export const ItemImage: React.FC<ItemImageProps> = ({
 
   if (!isValidSrc || failed) {
     return (
-      <div className="w-full h-full bg-gradient-to-br from-[#171B21] via-[#12151A] to-[#0E1115] flex flex-col items-center justify-center p-4 text-center">
-        <Package className="w-6 h-6 text-[#6E7685] mb-1.5" strokeWidth={1.6} />
+      <div className="w-full h-full bg-[#F3F4F6] flex flex-col items-center justify-center p-4 text-center">
+        <Package className="w-5 h-5 text-[#9CA3AF] mb-1" strokeWidth={1.6} />
         {fallbackLabel && (
-          <span className="text-[11px] text-[#8F98A8] line-clamp-2 max-w-[140px]">
+          <span className="text-[11px] font-mono text-[#6B7280] line-clamp-2 max-w-[140px]">
             {fallbackLabel}
           </span>
         )}

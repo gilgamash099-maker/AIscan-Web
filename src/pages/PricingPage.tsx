@@ -62,31 +62,31 @@ export const PricingPage: React.FC = () => {
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-5">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <h1 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#F5F7FA]">
+          <h1 className="font-display text-2xl font-semibold tracking-[-0.03em] text-[#111827]">
             Subscription Plans
           </h1>
-          <p className="text-[14px] text-[#A1A9B7] mt-1">
-            Current tier: <span className="capitalize text-[#F5F7FA] font-medium">{profile.plan}</span> ·{' '}
+          <p className="text-[13.5px] text-[#6B7280] mt-1">
+            Current tier: <span className="capitalize text-[#111827] font-medium">{profile.plan}</span> ·{' '}
             <span className="font-mono tabular-nums">{scanCountThisMonth}</span> local scan(s) run this session.
           </p>
         </div>
 
-        <div className="inline-flex items-center p-1 bg-[#111317] border border-white/[0.08] rounded-xl self-start">
+        <div className="inline-flex items-center p-1 bg-white border border-[#E5E7EB] rounded-lg self-start">
           <button
             onClick={() => setAnnual(false)}
-            className={`px-4 py-1.5 rounded-lg text-[12.5px] font-medium cursor-pointer ${
-              !annual ? 'bg-[#22E56B] text-[#06150B] font-semibold' : 'text-[#A1A9B7]'
+            className={`px-3.5 py-1.5 rounded-[5px] text-[12px] font-medium cursor-pointer ${
+              !annual ? 'bg-[#111827] text-white' : 'text-[#6B7280]'
             }`}
           >
             Monthly
           </button>
           <button
             onClick={() => setAnnual(true)}
-            className={`px-4 py-1.5 rounded-lg text-[12.5px] font-medium cursor-pointer ${
-              annual ? 'bg-[#22E56B] text-[#06150B] font-semibold' : 'text-[#A1A9B7]'
+            className={`px-3.5 py-1.5 rounded-[5px] text-[12px] font-medium cursor-pointer ${
+              annual ? 'bg-[#111827] text-white' : 'text-[#6B7280]'
             }`}
           >
             Annual (Save ~20%)
@@ -94,41 +94,38 @@ export const PricingPage: React.FC = () => {
         </div>
       </div>
 
-      {/* Honest Stripe Readiness Banner */}
-      <div className="bg-[#111317] border border-white/[0.08] rounded-2xl p-4 sm:p-5 flex items-start gap-3.5 text-[13.5px]">
-        <Info className="w-5 h-5 text-[#22E56B] shrink-0 mt-0.5" />
-        <div className="text-[#A1A9B7]">
-          <span className="text-[#F5F7FA] font-semibold">Stripe Status: {integrations?.stripe.label || 'Not configured'}.</span>{' '}
+      <div className="bg-white border border-[#E5E7EB] rounded-lg p-4 flex items-start gap-3 text-[13px]">
+        <Info className="w-4.5 h-4.5 text-[#16A34A] shrink-0 mt-0.5" />
+        <div className="text-[#6B7280]">
+          <span className="text-[#111827] font-semibold">Stripe Status: {integrations?.stripe.label || 'Not configured'}.</span>{' '}
           Plan architecture is ready for Stripe Checkout & webhooks. No payments are charged or simulated until Stripe server credentials are added.
         </div>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
         {plans.map((p) => {
           const price = annual ? p.annual : p.monthly;
           const isCurrent = profile.plan === p.id;
           return (
             <div
               key={p.id}
-              className={`rounded-2xl p-6 flex flex-col justify-between border ${
-                p.highlighted
-                  ? 'bg-[#141916] border-[#22E56B]/45'
-                  : 'bg-[#111317] border-white/[0.08]'
+              className={`rounded-lg p-6 flex flex-col justify-between border bg-white ${
+                p.highlighted ? 'border-[#16A34A] ring-1 ring-[#16A34A]/20' : 'border-[#E5E7EB]'
               }`}
             >
               <div>
-                <div className="text-[12px] text-[#8F98A8] mb-1">{p.audience}</div>
-                <h2 className="font-display text-2xl font-bold text-[#F5F7FA]">{p.name}</h2>
+                <div className="text-[12px] text-[#6B7280] mb-1">{p.audience}</div>
+                <h2 className="font-display text-xl font-semibold text-[#111827]">{p.name}</h2>
                 <div className="mt-4 flex items-baseline gap-1 font-mono tabular-nums">
-                  <span className="text-4xl font-bold text-[#F5F7FA]">${price}</span>
-                  <span className="text-sm text-[#8F98A8]">/ month</span>
+                  <span className="text-4xl font-semibold text-[#111827]">${price}</span>
+                  <span className="text-sm text-[#6B7280]">/ month</span>
                 </div>
-                <div className="text-[12.5px] text-[#22E56B] mt-2 font-medium">{p.limits}</div>
+                <div className="text-[12px] text-[#16A34A] mt-2 font-mono font-medium">{p.limits}</div>
 
-                <ul className="mt-6 space-y-2.5 text-[13.5px] text-[#C8CED8]">
+                <ul className="mt-6 space-y-2.5 text-[13px] text-[#374151]">
                   {p.features.map((feat) => (
                     <li key={feat} className="flex items-start gap-2.5">
-                      <Check className="w-4 h-4 text-[#22E56B] shrink-0 mt-0.5" />
+                      <Check className="w-4 h-4 text-[#16A34A] shrink-0 mt-0.5" />
                       <span>{feat}</span>
                     </li>
                   ))}
@@ -138,12 +135,12 @@ export const PricingPage: React.FC = () => {
               <button
                 onClick={() => (isCurrent ? undefined : handlePlanClick(p.name))}
                 disabled={isCurrent}
-                className={`mt-7 w-full py-3 rounded-xl text-sm font-semibold transition-colors cursor-pointer ${
+                className={`mt-7 w-full py-2.5 rounded-[6px] text-[13px] font-medium transition-colors cursor-pointer ${
                   isCurrent
-                    ? 'bg-white/[0.07] text-[#8F98A8] cursor-default'
+                    ? 'bg-[#F3F4F6] text-[#9CA3AF] border border-[#E5E7EB] cursor-default'
                     : p.highlighted
-                    ? 'bg-[#22E56B] text-[#06150B] hover:bg-[#1AD15F]'
-                    : 'bg-white/[0.08] text-[#F5F7FA] hover:bg-white/[0.14]'
+                    ? 'bg-[#111827] text-white hover:bg-[#1F2937]'
+                    : 'bg-white text-[#111827] border border-[#E5E7EB] hover:bg-[#F3F4F6]'
                 }`}
               >
                 {isCurrent ? 'Current Plan' : `Prepare ${p.name} Checkout`}

@@ -89,23 +89,23 @@ export const AssistantPage: React.FC = () => {
   };
 
   return (
-    <div className="space-y-5 flex flex-col min-h-[calc(100vh-12rem)]">
+    <div className="space-y-4 flex flex-col min-h-[calc(100vh-11rem)]">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <h1 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#F5F7FA]">
+          <h1 className="font-display text-2xl font-semibold tracking-[-0.03em] text-[#111827]">
             AI Research Assistant
           </h1>
-          <p className="text-[14px] text-[#A1A9B7] mt-1">
+          <p className="text-[13.5px] text-[#6B7280] mt-1">
             Ask resale questions informed by your focused item and inventory snapshot.
           </p>
         </div>
 
         <div className="sm:w-72">
-          <label className="block text-[11.5px] text-[#8F98A8] mb-1">Focused Item Context</label>
+          <label className="block text-[11px] font-medium text-[#6B7280] mb-1">Focused Item Context</label>
           <select
             value={selectedItemId || ''}
             onChange={(e) => setSelectedItemId(e.target.value || null)}
-            className="w-full px-3.5 py-2.5 rounded-xl bg-[#111317] border border-white/[0.1] text-[13px] text-[#F5F7FA]"
+            className="w-full px-3 py-2 rounded-[6px] bg-white border border-[#E5E7EB] text-[13px] text-[#111827]"
           >
             <option value="">General inventory context</option>
             {items.map((i) => (
@@ -117,21 +117,19 @@ export const AssistantPage: React.FC = () => {
         </div>
       </div>
 
-      {/* Quick Prompts */}
       <div className="flex flex-wrap gap-2">
         {QUICK_PROMPTS.map((q) => (
           <button
             key={q}
             onClick={() => sendMessage(q)}
-            className="px-3.5 py-2 rounded-xl bg-[#111317] hover:bg-[#191D24] border border-white/[0.08] text-[12.5px] text-[#C8CED8] cursor-pointer transition-colors"
+            className="px-3 py-1.5 rounded-[6px] bg-white hover:bg-[#F3F4F6] border border-[#E5E7EB] text-[12px] text-[#374151] cursor-pointer transition-colors"
           >
             {q}
           </button>
         ))}
       </div>
 
-      {/* Chat Thread */}
-      <div className="flex-1 bg-[#111317] border border-white/[0.08] rounded-2xl flex flex-col overflow-hidden">
+      <div className="flex-1 bg-white border border-[#E5E7EB] rounded-lg flex flex-col overflow-hidden">
         <div className="flex-1 overflow-y-auto p-5 space-y-4 max-h-[520px]">
           {messages.map((m, idx) => (
             <div
@@ -139,29 +137,29 @@ export const AssistantPage: React.FC = () => {
               className={`flex gap-3 ${m.role === 'user' ? 'justify-end' : 'justify-start'}`}
             >
               {m.role === 'assistant' && (
-                <div className="w-8 h-8 rounded-xl bg-[#22E56B]/15 text-[#22E56B] flex items-center justify-center shrink-0 mt-0.5">
+                <div className="w-8 h-8 rounded-md bg-[#DCFCE7] text-[#16A34A] flex items-center justify-center shrink-0 mt-0.5 border border-[#16A34A]/20">
                   <Bot className="w-4 h-4" />
                 </div>
               )}
               <div
-                className={`max-w-[82%] rounded-2xl px-4 py-3 text-[13.5px] leading-relaxed whitespace-pre-wrap ${
+                className={`max-w-[82%] rounded-lg px-4 py-2.5 text-[13.5px] leading-relaxed whitespace-pre-wrap ${
                   m.role === 'user'
-                    ? 'bg-[#22E56B] text-[#06150B] font-medium'
-                    : 'bg-[#171B22] text-[#E5E9F0] border border-white/[0.06]'
+                    ? 'bg-[#111827] text-white'
+                    : 'bg-[#F8F9FA] text-[#111827] border border-[#E5E7EB]'
                 }`}
               >
                 {m.content}
               </div>
               {m.role === 'user' && (
-                <div className="w-8 h-8 rounded-xl bg-white/10 text-[#F5F7FA] flex items-center justify-center shrink-0 mt-0.5">
+                <div className="w-8 h-8 rounded-md bg-[#F3F4F6] text-[#111827] flex items-center justify-center shrink-0 mt-0.5 border border-[#E5E7EB]">
                   <User className="w-4 h-4" />
                 </div>
               )}
             </div>
           ))}
           {loading && (
-            <div className="flex items-center gap-2.5 text-[13px] text-[#8F98A8]">
-              <Loader2 className="w-4 h-4 animate-spin text-[#22E56B]" />
+            <div className="flex items-center gap-2 text-[13px] text-[#6B7280]">
+              <Loader2 className="w-4 h-4 animate-spin text-[#16A34A]" />
               Researching...
             </div>
           )}
@@ -173,20 +171,20 @@ export const AssistantPage: React.FC = () => {
             e.preventDefault();
             sendMessage(input);
           }}
-          className="p-3.5 border-t border-white/[0.08] flex gap-2.5"
+          className="p-3 border-t border-[#E5E7EB] bg-[#F8F9FA] flex gap-2"
         >
           <input
             value={input}
             onChange={(e) => setInput(e.target.value)}
             placeholder="Ask about grading, comps, pricing, or deals..."
-            className="flex-1 px-4 py-2.5 rounded-xl bg-[#0C0E12] border border-white/[0.1] text-sm text-[#F5F7FA] focus:outline-none focus:border-[#22E56B]"
+            className="flex-1 px-3.5 py-2 rounded-[6px] bg-white border border-[#E5E7EB] text-sm text-[#111827] focus:outline-none focus:border-[#111827]"
           />
           <button
             type="submit"
             disabled={loading || !input.trim()}
-            className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#22E56B] text-[#06150B] font-semibold text-sm disabled:opacity-45 cursor-pointer"
+            className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-[6px] bg-[#111827] text-white font-medium text-sm disabled:opacity-45 cursor-pointer"
           >
-            <Send className="w-4 h-4" />
+            <Send className="w-3.5 h-3.5" />
             <span className="hidden sm:inline">Ask</span>
           </button>
         </form>

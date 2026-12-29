@@ -176,51 +176,51 @@ export const InventoryPage: React.FC = () => {
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-5">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <h1 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#F5F7FA]">
+          <h1 className="font-display text-2xl font-semibold tracking-[-0.03em] text-[#111827]">
             My Inventory
           </h1>
-          <p className="text-[14px] text-[#A1A9B7] mt-1">
+          <p className="text-[13.5px] text-[#6B7280] mt-1">
             {items.length} tracked item{items.length === 1 ? '' : 's'} · Search, filter, edit valuations, record sales, and export CSV.
           </p>
         </div>
 
-        <div className="flex items-center gap-2.5 shrink-0">
+        <div className="flex items-center gap-2 shrink-0">
           <button
             onClick={handleExport}
-            className="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.1] border border-white/[0.1] text-[13px] font-medium text-[#F5F7FA] cursor-pointer whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-[6px] bg-white hover:bg-[#F3F4F6] border border-[#E5E7EB] text-[12.5px] font-medium text-[#111827] cursor-pointer whitespace-nowrap"
           >
-            <Download className="w-4 h-4" />
+            <Download className="w-3.5 h-3.5" />
             Export CSV
           </button>
           <button
             onClick={openAdd}
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#22E56B] text-[#06150B] text-[13px] font-semibold hover:bg-[#1AD15F] cursor-pointer whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[6px] bg-[#111827] text-white text-[12.5px] font-medium hover:bg-[#1F2937] cursor-pointer whitespace-nowrap"
           >
-            <Plus className="w-4 h-4" />
+            <Plus className="w-3.5 h-3.5" />
             Add Item
           </button>
         </div>
       </div>
 
       {/* Filters */}
-      <div className="bg-[#111317] border border-white/[0.08] rounded-2xl p-4 space-y-3">
-        <div className="flex flex-col md:flex-row gap-3">
+      <div className="bg-white border border-[#E5E7EB] rounded-lg p-4 space-y-3">
+        <div className="flex flex-col md:flex-row gap-2.5">
           <div className="relative flex-1">
-            <Search className="w-4 h-4 text-[#6E7685] absolute left-3.5 top-1/2 -translate-y-1/2" />
+            <Search className="w-4 h-4 text-[#9CA3AF] absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search name, brand, serial, or notes..."
-              className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-[#0C0E12] border border-white/[0.1] text-sm text-[#F5F7FA] focus:outline-none focus:border-[#22E56B]"
+              className="w-full pl-9 pr-3.5 py-2 rounded-[6px] bg-white border border-[#E5E7EB] text-sm text-[#111827] focus:outline-none focus:border-[#111827]"
             />
           </div>
           <select
             value={categoryFilter}
             onChange={(e) => setCategoryFilter(e.target.value)}
-            className="px-3.5 py-2.5 rounded-xl bg-[#0C0E12] border border-white/[0.1] text-sm text-[#F5F7FA]"
+            className="px-3 py-2 rounded-[6px] bg-white border border-[#E5E7EB] text-sm text-[#111827]"
           >
             <option value="all">All Categories</option>
             {CATEGORIES.map((c) => (
@@ -232,7 +232,7 @@ export const InventoryPage: React.FC = () => {
           <select
             value={sortBy}
             onChange={(e) => setSortBy(e.target.value as 'newest' | 'value' | 'profit')}
-            className="px-3.5 py-2.5 rounded-xl bg-[#0C0E12] border border-white/[0.1] text-sm text-[#F5F7FA]"
+            className="px-3 py-2 rounded-[6px] bg-white border border-[#E5E7EB] text-sm text-[#111827]"
           >
             <option value="newest">Sort: Newest</option>
             <option value="value">Sort: Highest Value</option>
@@ -245,10 +245,10 @@ export const InventoryPage: React.FC = () => {
             <button
               key={t.id}
               onClick={() => setStatusFilter(t.id)}
-              className={`px-3 py-1.5 rounded-lg text-[12.5px] font-medium cursor-pointer transition-colors ${
+              className={`px-3 py-1.5 rounded-[5px] text-[12px] font-medium cursor-pointer transition-colors border ${
                 statusFilter === t.id
-                  ? 'bg-[#22E56B] text-[#06150B] font-semibold'
-                  : 'bg-[#171A20] text-[#A1A9B7] hover:text-[#F5F7FA]'
+                  ? 'bg-[#111827] text-white border-[#111827]'
+                  : 'bg-[#F8F9FA] text-[#6B7280] border-[#E5E7EB] hover:text-[#111827]'
               }`}
             >
               {t.label}
@@ -257,38 +257,37 @@ export const InventoryPage: React.FC = () => {
         </div>
       </div>
 
-      {/* Inventory Table / Cards */}
       {filtered.length === 0 ? (
-        <div className="bg-[#111317] border border-white/[0.08] rounded-2xl p-12 text-center">
-          <div className="font-display text-lg font-semibold text-[#F5F7FA] mb-1">
+        <div className="bg-white border border-[#E5E7EB] rounded-lg p-12 text-center">
+          <div className="font-display text-base font-semibold text-[#111827] mb-1">
             No matching inventory items
           </div>
-          <p className="text-[13.5px] text-[#8F98A8] mb-5">
+          <p className="text-[13px] text-[#6B7280] mb-5">
             Adjust your filters or add a new item manually.
           </p>
           <button
             onClick={openAdd}
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#22E56B] text-[#06150B] text-sm font-semibold cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-[6px] bg-[#111827] text-white text-sm font-medium cursor-pointer"
           >
             <Plus className="w-4 h-4" />
             Add First Item
           </button>
         </div>
       ) : (
-        <div className="bg-[#111317] border border-white/[0.08] rounded-2xl overflow-hidden">
+        <div className="bg-white border border-[#E5E7EB] rounded-lg overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse min-w-[780px]">
               <thead>
-                <tr className="border-b border-white/[0.08] text-[12px] text-[#8F98A8]">
-                  <th className="py-3.5 px-4 font-medium">Item</th>
-                  <th className="py-3.5 px-3 font-medium">Status</th>
-                  <th className="py-3.5 px-3 font-medium text-right">Cost</th>
-                  <th className="py-3.5 px-3 font-medium text-right">Est. Value</th>
-                  <th className="py-3.5 px-3 font-medium text-right">Est. Profit</th>
-                  <th className="py-3.5 px-4 font-medium text-right">Actions</th>
+                <tr className="border-b border-[#E5E7EB] bg-[#F8F9FA] font-mono text-[10.5px] uppercase tracking-[0.04em] text-[#6B7280]">
+                  <th className="py-3 px-4 font-medium">Item</th>
+                  <th className="py-3 px-3 font-medium">Status</th>
+                  <th className="py-3 px-3 font-medium text-right">Cost</th>
+                  <th className="py-3 px-3 font-medium text-right">Est. Value</th>
+                  <th className="py-3 px-3 font-medium text-right">Est. Profit</th>
+                  <th className="py-3 px-4 font-medium text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-white/[0.06] text-[13.5px]">
+              <tbody className="divide-y divide-[#F0F2F5] text-[13px]">
                 {filtered.map((item) => {
                   const estProfit = calculateProfit({
                     purchasePrice: item.purchasePrice || 0,
@@ -299,41 +298,41 @@ export const InventoryPage: React.FC = () => {
                   }).netProfit;
 
                   return (
-                    <tr key={item.id} className="hover:bg-white/[0.025] transition-colors">
-                      <td className="py-3 px-4">
+                    <tr key={item.id} className="hover:bg-[#F8F9FA] transition-colors">
+                      <td className="py-2.5 px-4">
                         <div className="flex items-center gap-3 min-w-0">
-                          <div className="w-11 h-11 rounded-lg overflow-hidden shrink-0 border border-white/[0.08]">
+                          <div className="w-10 h-10 rounded-[5px] overflow-hidden shrink-0 border border-[#E5E7EB] bg-[#F3F4F6]">
                             <ItemImage src={item.imageUrl} alt={item.name} fallbackLabel={item.category} />
                           </div>
                           <div className="min-w-0">
-                            <div className="font-medium text-[#F5F7FA] truncate max-w-[280px]">
+                            <div className="font-medium text-[#111827] truncate max-w-[280px]">
                               {item.name}
                             </div>
-                            <div className="text-[12px] text-[#8F98A8] truncate">
+                            <div className="text-[11.5px] text-[#6B7280] truncate">
                               {item.category} · {item.condition || 'Unrated'}
                             </div>
                           </div>
                         </div>
                       </td>
-                      <td className="py-3 px-3 capitalize text-[12.5px] text-[#C8CED8]">
+                      <td className="py-2.5 px-3 capitalize text-[12.5px] text-[#374151]">
                         {item.status}
                       </td>
-                      <td className="py-3 px-3 text-right font-mono tabular-nums text-[#C8CED8]">
+                      <td className="py-2.5 px-3 text-right font-mono tabular-nums text-[#6B7280]">
                         {formatCurrency(item.purchasePrice)}
                       </td>
-                      <td className="py-3 px-3 text-right font-mono tabular-nums text-[#F5F7FA] font-medium">
+                      <td className="py-2.5 px-3 text-right font-mono tabular-nums text-[#111827] font-medium">
                         {formatCurrency(item.status === 'sold' ? item.soldPrice ?? item.estimatedAvg : item.estimatedAvg)}
                       </td>
                       <td
-                        className={`py-3 px-3 text-right font-mono tabular-nums font-medium ${
-                          estProfit >= 0 ? 'text-[#22E56B]' : 'text-red-400'
+                        className={`py-2.5 px-3 text-right font-mono tabular-nums font-medium ${
+                          estProfit >= 0 ? 'text-[#16A34A]' : 'text-red-600'
                         }`}
                       >
                         {estProfit >= 0 ? '+' : ''}
                         {formatCurrency(estProfit)}
                       </td>
-                      <td className="py-3 px-4">
-                        <div className="flex items-center justify-end gap-1.5">
+                      <td className="py-2.5 px-4">
+                        <div className="flex items-center justify-end gap-1">
                           <button
                             onClick={() =>
                               openBuyOrPassWith({
@@ -351,14 +350,14 @@ export const InventoryPage: React.FC = () => {
                               })
                             }
                             title="Run Buy or Pass"
-                            className="p-2 rounded-lg text-[#A1A9B7] hover:text-[#22E56B] hover:bg-white/[0.06] cursor-pointer"
+                            className="p-2 rounded-md text-[#6B7280] hover:text-[#16A34A] hover:bg-[#F3F4F6] cursor-pointer"
                           >
                             <Scale className="w-4 h-4" />
                           </button>
                           <button
                             onClick={() => openListingForItem(item.id)}
                             title="Generate Listing"
-                            className="p-2 rounded-lg text-[#A1A9B7] hover:text-[#22E56B] hover:bg-white/[0.06] cursor-pointer"
+                            className="p-2 rounded-md text-[#6B7280] hover:text-[#16A34A] hover:bg-[#F3F4F6] cursor-pointer"
                           >
                             <FileText className="w-4 h-4" />
                           </button>
@@ -371,7 +370,7 @@ export const InventoryPage: React.FC = () => {
                                 setSoldShipping(profile.defaultShippingCost);
                               }}
                               title="Mark as Sold"
-                              className="p-2 rounded-lg text-[#A1A9B7] hover:text-[#22E56B] hover:bg-white/[0.06] cursor-pointer"
+                              className="p-2 rounded-md text-[#6B7280] hover:text-[#16A34A] hover:bg-[#F3F4F6] cursor-pointer"
                             >
                               <CheckCircle2 className="w-4 h-4" />
                             </button>
@@ -379,14 +378,14 @@ export const InventoryPage: React.FC = () => {
                           <button
                             onClick={() => openEdit(item)}
                             title="Edit item"
-                            className="p-2 rounded-lg text-[#A1A9B7] hover:text-[#F5F7FA] hover:bg-white/[0.06] cursor-pointer"
+                            className="p-2 rounded-md text-[#6B7280] hover:text-[#111827] hover:bg-[#F3F4F6] cursor-pointer"
                           >
                             <Edit3 className="w-4 h-4" />
                           </button>
                           <button
                             onClick={() => deleteItem(item.id)}
                             title="Delete item"
-                            className="p-2 rounded-lg text-[#A1A9B7] hover:text-red-400 hover:bg-red-500/10 cursor-pointer"
+                            className="p-2 rounded-md text-[#6B7280] hover:text-red-600 hover:bg-red-50 cursor-pointer"
                           >
                             <Trash2 className="w-4 h-4" />
                           </button>
@@ -401,50 +400,49 @@ export const InventoryPage: React.FC = () => {
         </div>
       )}
 
-      {/* Add/Edit Modal */}
       {modalOpen && (
-        <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 bg-[#111827]/45 backdrop-blur-xs flex items-center justify-center p-4">
           <form
             onSubmit={handleSubmit}
-            className="w-full max-w-lg bg-[#111317] border border-white/12 rounded-2xl p-6 max-h-[90vh] overflow-y-auto space-y-4"
+            className="w-full max-w-lg bg-white border border-[#E5E7EB] rounded-lg p-6 max-h-[90vh] overflow-y-auto space-y-4 shadow-xl"
           >
             <div className="flex items-center justify-between">
-              <h2 className="font-display text-lg font-semibold text-[#F5F7FA]">
+              <h2 className="font-display text-base font-semibold text-[#111827]">
                 {editing ? 'Edit Inventory Item' : 'Add Inventory Item'}
               </h2>
               <button
                 type="button"
                 onClick={() => setModalOpen(false)}
-                className="p-2 rounded-lg text-[#8F98A8] hover:text-[#F5F7FA] cursor-pointer"
+                className="p-1.5 rounded-md text-[#6B7280] hover:text-[#111827] cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div className="sm:col-span-2">
-                <label className="block text-[12px] text-[#8F98A8] mb-1">Item Name</label>
+                <label className="block text-[11.5px] font-medium text-[#6B7280] mb-1">Item Name</label>
                 <input
                   required
                   value={form.name}
                   onChange={(e) => setForm({ ...form, name: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#0C0E12] border border-white/[0.1] text-sm text-[#F5F7FA]"
+                  className="w-full px-3 py-2 rounded-[6px] bg-white border border-[#E5E7EB] text-sm text-[#111827]"
                 />
               </div>
               <div>
-                <label className="block text-[12px] text-[#8F98A8] mb-1">Brand</label>
+                <label className="block text-[11.5px] font-medium text-[#6B7280] mb-1">Brand</label>
                 <input
                   value={form.brand}
                   onChange={(e) => setForm({ ...form, brand: e.target.value })}
-                  className="w-full px-3.5 py-2 rounded-xl bg-[#0C0E12] border border-white/[0.1] text-sm text-[#F5F7FA]"
+                  className="w-full px-3 py-2 rounded-[6px] bg-white border border-[#E5E7EB] text-sm text-[#111827]"
                 />
               </div>
               <div>
-                <label className="block text-[12px] text-[#8F98A8] mb-1">Category</label>
+                <label className="block text-[11.5px] font-medium text-[#6B7280] mb-1">Category</label>
                 <select
                   value={form.category}
                   onChange={(e) => setForm({ ...form, category: e.target.value })}
-                  className="w-full px-3 py-2 rounded-xl bg-[#0C0E12] border border-white/[0.1] text-sm text-[#F5F7FA]"
+                  className="w-full px-3 py-2 rounded-[6px] bg-white border border-[#E5E7EB] text-sm text-[#111827]"
                 >
                   {CATEGORIES.map((c) => (
                     <option key={c} value={c}>
@@ -454,11 +452,11 @@ export const InventoryPage: React.FC = () => {
                 </select>
               </div>
               <div>
-                <label className="block text-[12px] text-[#8F98A8] mb-1">Status</label>
+                <label className="block text-[11.5px] font-medium text-[#6B7280] mb-1">Status</label>
                 <select
                   value={form.status}
                   onChange={(e) => setForm({ ...form, status: e.target.value as InventoryStatus })}
-                  className="w-full px-3 py-2 rounded-xl bg-[#0C0E12] border border-white/[0.1] text-sm text-[#F5F7FA]"
+                  className="w-full px-3 py-2 rounded-[6px] bg-white border border-[#E5E7EB] text-sm text-[#111827]"
                 >
                   <option value="waiting">Waiting to List</option>
                   <option value="listed">Listed</option>
@@ -468,41 +466,41 @@ export const InventoryPage: React.FC = () => {
                 </select>
               </div>
               <div>
-                <label className="block text-[12px] text-[#8F98A8] mb-1">Condition</label>
+                <label className="block text-[11.5px] font-medium text-[#6B7280] mb-1">Condition</label>
                 <input
                   value={form.condition}
                   onChange={(e) => setForm({ ...form, condition: e.target.value })}
-                  className="w-full px-3.5 py-2 rounded-xl bg-[#0C0E12] border border-white/[0.1] text-sm text-[#F5F7FA]"
+                  className="w-full px-3 py-2 rounded-[6px] bg-white border border-[#E5E7EB] text-sm text-[#111827]"
                 />
               </div>
               <div>
-                <label className="block text-[12px] text-[#8F98A8] mb-1">Purchase Price ($)</label>
+                <label className="block text-[11.5px] font-medium text-[#6B7280] mb-1">Purchase Price ($)</label>
                 <input
                   type="number"
                   min="0"
                   step="0.01"
                   value={form.purchasePrice}
                   onChange={(e) => setForm({ ...form, purchasePrice: Math.max(0, Number(e.target.value) || 0) })}
-                  className="w-full px-3.5 py-2 rounded-xl bg-[#0C0E12] border border-white/[0.1] text-sm font-mono text-[#F5F7FA]"
+                  className="w-full px-3 py-2 rounded-[6px] bg-white border border-[#E5E7EB] text-sm font-mono text-[#111827]"
                 />
               </div>
               <div>
-                <label className="block text-[12px] text-[#8F98A8] mb-1">Est. Resale Value ($)</label>
+                <label className="block text-[11.5px] font-medium text-[#6B7280] mb-1">Est. Resale Value ($)</label>
                 <input
                   type="number"
                   min="0"
                   step="0.01"
                   value={form.estimatedAvg}
                   onChange={(e) => setForm({ ...form, estimatedAvg: Math.max(0, Number(e.target.value) || 0) })}
-                  className="w-full px-3.5 py-2 rounded-xl bg-[#0C0E12] border border-white/[0.1] text-sm font-mono text-[#F5F7FA]"
+                  className="w-full px-3 py-2 rounded-[6px] bg-white border border-[#E5E7EB] text-sm font-mono text-[#111827]"
                 />
               </div>
               <div>
-                <label className="block text-[12px] text-[#8F98A8] mb-1">Marketplace</label>
+                <label className="block text-[11.5px] font-medium text-[#6B7280] mb-1">Marketplace</label>
                 <select
                   value={form.marketplace}
                   onChange={(e) => setForm({ ...form, marketplace: e.target.value as MarketplaceName })}
-                  className="w-full px-3 py-2 rounded-xl bg-[#0C0E12] border border-white/[0.1] text-sm text-[#F5F7FA]"
+                  className="w-full px-3 py-2 rounded-[6px] bg-white border border-[#E5E7EB] text-sm text-[#111827]"
                 >
                   {MARKETPLACE_LIST.map((m) => (
                     <option key={m} value={m}>
@@ -512,35 +510,35 @@ export const InventoryPage: React.FC = () => {
                 </select>
               </div>
               <div>
-                <label className="block text-[12px] text-[#8F98A8] mb-1">Serial / ID</label>
+                <label className="block text-[11.5px] font-medium text-[#6B7280] mb-1">Serial / ID</label>
                 <input
                   value={form.serialNumber}
                   onChange={(e) => setForm({ ...form, serialNumber: e.target.value })}
-                  className="w-full px-3.5 py-2 rounded-xl bg-[#0C0E12] border border-white/[0.1] text-sm text-[#F5F7FA]"
+                  className="w-full px-3 py-2 rounded-[6px] bg-white border border-[#E5E7EB] text-sm text-[#111827]"
                 />
               </div>
               <div className="sm:col-span-2">
-                <label className="block text-[12px] text-[#8F98A8] mb-1">Personal Notes</label>
+                <label className="block text-[11.5px] font-medium text-[#6B7280] mb-1">Personal Notes</label>
                 <textarea
                   rows={2}
                   value={form.notes}
                   onChange={(e) => setForm({ ...form, notes: e.target.value })}
-                  className="w-full px-3.5 py-2 rounded-xl bg-[#0C0E12] border border-white/[0.1] text-sm text-[#F5F7FA] resize-none"
+                  className="w-full px-3 py-2 rounded-[6px] bg-white border border-[#E5E7EB] text-sm text-[#111827] resize-none"
                 />
               </div>
             </div>
 
-            <div className="flex justify-end gap-2.5 pt-2">
+            <div className="flex justify-end gap-2 pt-2">
               <button
                 type="button"
                 onClick={() => setModalOpen(false)}
-                className="px-4 py-2.5 rounded-xl bg-white/[0.06] text-sm text-[#F5F7FA] cursor-pointer"
+                className="px-3.5 py-2 rounded-[6px] bg-white border border-[#E5E7EB] text-sm text-[#111827] cursor-pointer"
               >
                 Cancel
               </button>
               <button
                 type="submit"
-                className="px-5 py-2.5 rounded-xl bg-[#22E56B] text-[#06150B] text-sm font-semibold cursor-pointer"
+                className="px-4 py-2 rounded-[6px] bg-[#111827] text-white text-sm font-medium cursor-pointer"
               >
                 {editing ? 'Save Changes' : 'Add Item'}
               </button>
@@ -549,42 +547,41 @@ export const InventoryPage: React.FC = () => {
         </div>
       )}
 
-      {/* Mark Sold Modal */}
       {soldTarget && (
-        <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="w-full max-w-md bg-[#111317] border border-white/12 rounded-2xl p-6 space-y-4">
-            <h2 className="font-display text-lg font-semibold text-[#F5F7FA]">Record Completed Sale</h2>
-            <p className="text-[13px] text-[#A1A9B7]">{soldTarget.name}</p>
+        <div className="fixed inset-0 z-50 bg-[#111827]/45 backdrop-blur-xs flex items-center justify-center p-4">
+          <div className="w-full max-w-md bg-white border border-[#E5E7EB] rounded-lg p-6 space-y-4 shadow-xl">
+            <h2 className="font-display text-base font-semibold text-[#111827]">Record Completed Sale</h2>
+            <p className="text-[13px] text-[#6B7280]">{soldTarget.name}</p>
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="block text-[12px] text-[#8F98A8] mb-1">Final Sale Price ($)</label>
+                <label className="block text-[11.5px] font-medium text-[#6B7280] mb-1">Final Sale Price ($)</label>
                 <input
                   type="number"
                   min="0"
                   step="0.01"
                   value={soldPrice}
                   onChange={(e) => setSoldPrice(Math.max(0, Number(e.target.value) || 0))}
-                  className="w-full px-3.5 py-2 rounded-xl bg-[#0C0E12] border border-white/[0.1] font-mono text-sm text-[#F5F7FA]"
+                  className="w-full px-3 py-2 rounded-[6px] bg-white border border-[#E5E7EB] font-mono text-sm text-[#111827]"
                 />
               </div>
               <div>
-                <label className="block text-[12px] text-[#8F98A8] mb-1">Shipping Paid ($)</label>
+                <label className="block text-[11.5px] font-medium text-[#6B7280] mb-1">Shipping Paid ($)</label>
                 <input
                   type="number"
                   min="0"
                   step="0.01"
                   value={soldShipping}
                   onChange={(e) => setSoldShipping(Math.max(0, Number(e.target.value) || 0))}
-                  className="w-full px-3.5 py-2 rounded-xl bg-[#0C0E12] border border-white/[0.1] font-mono text-sm text-[#F5F7FA]"
+                  className="w-full px-3 py-2 rounded-[6px] bg-white border border-[#E5E7EB] font-mono text-sm text-[#111827]"
                 />
               </div>
             </div>
             <div>
-              <label className="block text-[12px] text-[#8F98A8] mb-1">Sold On</label>
+              <label className="block text-[11.5px] font-medium text-[#6B7280] mb-1">Sold On</label>
               <select
                 value={soldMarket}
                 onChange={(e) => setSoldMarket(e.target.value as MarketplaceName)}
-                className="w-full px-3 py-2 rounded-xl bg-[#0C0E12] border border-white/[0.1] text-sm text-[#F5F7FA]"
+                className="w-full px-3 py-2 rounded-[6px] bg-white border border-[#E5E7EB] text-sm text-[#111827]"
               >
                 {MARKETPLACE_LIST.map((m) => (
                   <option key={m} value={m}>
@@ -593,14 +590,14 @@ export const InventoryPage: React.FC = () => {
                 ))}
               </select>
             </div>
-            <div className="p-3.5 rounded-xl bg-[#161920] text-[13px] flex justify-between font-mono tabular-nums">
-              <span className="text-[#8F98A8]">Est. Fees ({soldMarket})</span>
-              <span className="text-[#F5F7FA]">{formatCurrency(calculateMarketplaceFee(soldPrice, soldMarket))}</span>
+            <div className="p-3 rounded-md bg-[#F8F9FA] border border-[#E5E7EB] text-[13px] flex justify-between font-mono tabular-nums">
+              <span className="text-[#6B7280]">Est. Fees ({soldMarket})</span>
+              <span className="text-[#111827] font-medium">{formatCurrency(calculateMarketplaceFee(soldPrice, soldMarket))}</span>
             </div>
-            <div className="flex justify-end gap-2.5">
+            <div className="flex justify-end gap-2">
               <button
                 onClick={() => setSoldTarget(null)}
-                className="px-4 py-2 rounded-xl bg-white/[0.06] text-sm text-[#F5F7FA] cursor-pointer"
+                className="px-3.5 py-2 rounded-[6px] bg-white border border-[#E5E7EB] text-sm text-[#111827] cursor-pointer"
               >
                 Cancel
               </button>
@@ -610,7 +607,7 @@ export const InventoryPage: React.FC = () => {
                   await markItemSold(soldTarget.id, soldPrice, soldMarket, fees, soldShipping);
                   setSoldTarget(null);
                 }}
-                className="px-5 py-2 rounded-xl bg-[#22E56B] text-[#06150B] text-sm font-semibold cursor-pointer"
+                className="px-4 py-2 rounded-[6px] bg-[#16A34A] text-white text-sm font-medium cursor-pointer"
               >
                 Confirm Sale
               </button>

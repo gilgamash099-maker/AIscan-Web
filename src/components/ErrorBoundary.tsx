@@ -29,16 +29,16 @@ export class ErrorBoundary extends React.Component<
   render() {
     if (this.state.hasError) {
       return (
-        <div className="min-h-screen bg-[#0A0B0D] text-[#F5F7FA] flex items-center justify-center p-6">
-          <div className="max-w-md w-full bg-[#111317] border border-white/10 rounded-2xl p-6 text-center">
-            <div className="w-12 h-12 rounded-xl bg-red-500/10 text-red-400 flex items-center justify-center mx-auto mb-4">
-              <AlertTriangle className="w-6 h-6" />
+        <div className="min-h-screen bg-[#F8F9FA] text-[#111827] flex items-center justify-center p-6">
+          <div className="max-w-md w-full bg-white border border-[#E5E7EB] rounded-lg p-6 text-center shadow-sm">
+            <div className="w-11 h-11 rounded-lg bg-red-50 text-red-600 flex items-center justify-center mx-auto mb-4 border border-red-100">
+              <AlertTriangle className="w-5 h-5" />
             </div>
-            <h1 className="font-display text-xl font-semibold mb-2">Something went wrong</h1>
-            <p className="text-sm text-[#A1A9B7] mb-5 break-words">{this.state.message}</p>
+            <h1 className="font-display text-lg font-semibold mb-2">Something went wrong</h1>
+            <p className="text-sm text-[#6B7280] mb-5 break-words">{this.state.message}</p>
             <button
               onClick={() => window.location.reload()}
-              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#22E56B] text-[#06150B] font-semibold text-sm hover:bg-[#1AD15F] transition-colors cursor-pointer"
+              className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-md bg-[#111827] text-white font-medium text-sm hover:bg-[#1F2937] transition-colors cursor-pointer"
             >
               <RotateCcw className="w-4 h-4" />
               Reload App
